@@ -21,4 +21,6 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::resource('buyers', \App\Http\Controllers\Buyer\BuyersController::class, ['only'=>['index', 'show']]);
 
+Route::resource('sellers', \App\Http\Controllers\Seller\SellersController::class, ['only'=>['index', 'show']]);
+
 Route::resource('users', UsersController::class, ['except'=>['create', 'edit']]);

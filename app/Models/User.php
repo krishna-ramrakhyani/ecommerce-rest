@@ -50,6 +50,15 @@ class User extends Model
         'password' => 'hashed',
     ];
 
+    public function getNameAttribute(){
+        return ucwords($this->attributes['name']);
+    }
+    public function setNameAttribute($name){
+        $this->attributes['name'] = strtolower($name);
+    }
+    public function setEmailAttribute($email){
+        $this->attributes['email'] = strtolower($email);
+    }
     public function isVerified(): bool
     {
         return $this->verified === self::VERIFIED_USER;

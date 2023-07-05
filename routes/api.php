@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Category\CategoriesController;
 use App\Http\Controllers\User\UsersController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -24,3 +25,5 @@ Route::resource('buyers', \App\Http\Controllers\Buyer\BuyersController::class, [
 Route::resource('sellers', \App\Http\Controllers\Seller\SellersController::class, ['only'=>['index', 'show']]);
 
 Route::resource('users', UsersController::class, ['except'=>['create', 'edit']]);
+
+Route::resource('categories', CategoriesController::class, ['except'=>['create', 'edit']]);

@@ -2,21 +2,21 @@
 
 namespace App\Http\Controllers\Seller;
 
+use App\Http\Controllers\ApiController;
 use App\Http\Controllers\Controller;
 use App\Models\Seller;
 use Illuminate\Http\Request;
 
-class SellersController extends Controller
+class SellersController extends ApiController
 {
     public function index()
     {
         $sellers = Seller::has('products')->get();
-        return response()->json(['data' => $sellers]);
+        return $this->showAll($sellers);
     }
 
-    public function show(int $id)
+    public function show(Seller $seller)
     {
-        $seller = Seller::has('products')->findOrFail($id);
-        return response()->json(['data' => $seller]);
+        return $this->showOne($seller);
     }
 }

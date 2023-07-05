@@ -15,9 +15,8 @@ class BuyersController extends ApiController
         return $this->showAll($buyers);
     }
 
-    public function show(int $id)
+    public function show(Buyer $buyer)
     {
-        $buyer = Buyer::has('transactions')->findOrFail($id);
         return $this->showOne($buyer);
     }
 }

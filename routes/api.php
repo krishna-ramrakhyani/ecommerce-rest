@@ -27,3 +27,7 @@ Route::resource('sellers', \App\Http\Controllers\Seller\SellersController::class
 Route::resource('users', UsersController::class, ['except'=>['create', 'edit']]);
 
 Route::resource('categories', CategoriesController::class, ['except'=>['create', 'edit']]);
+
+Route::resource('transactions', \App\Http\Controllers\Transaction\TransactionsController::class, ['only'=>['index', 'show']]);
+
+Route::resource('products', \App\Http\Controllers\Product\ProductsController::class, ['only'=>['index', 'show']]);

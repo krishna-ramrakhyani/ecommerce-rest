@@ -69,7 +69,10 @@ class Handler extends ExceptionHandler
             return $this->errorResponse($e->getMessage(), $e->getStatusCode());
         }
 
-        return parent::render($request, $e);
+        if(config('app.debug')){
+            return parent::render($request, $e);
+        }
+        return $this->errorResponse("Some Server Error Occured", 500);
     }
 
     protected function convertValidationExceptionToResponse(ValidationException $e, $request)

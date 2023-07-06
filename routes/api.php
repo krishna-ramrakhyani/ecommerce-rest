@@ -5,6 +5,10 @@ use App\Http\Controllers\Buyer\BuyerProductController;
 use App\Http\Controllers\Buyer\BuyerSellerController;
 use App\Http\Controllers\Buyer\BuyerTransactionController;
 use App\Http\Controllers\Category\CategoriesController;
+use App\Http\Controllers\Category\CategoryBuyersController;
+use App\Http\Controllers\Category\CategoryProductController;
+use App\Http\Controllers\Category\CategorySellerController;
+use App\Http\Controllers\Category\CategoryTransactionsController;
 use App\Http\Controllers\Transaction\TransactionCategoryController;
 use App\Http\Controllers\Transaction\TransactionSellerController;
 use App\Http\Controllers\User\UsersController;
@@ -40,3 +44,8 @@ Route::resource('buyers.transactions', BuyerTransactionController::class, ['only
 Route::resource('buyers.products', BuyerProductController::class, ['only' => 'index']);
 Route::resource('buyers.sellers', BuyerSellerController::class, ['only' => 'index']);
 Route::resource('buyers.categories', BuyerCategoriesController::class, ['only' => 'index']);
+
+Route::resource('categories.products', CategoryProductController::class, ['only' => 'index']);
+Route::resource('categories.sellers', CategorySellerController::class, ['only' => 'index']);
+Route::resource('categories.transactions', CategoryTransactionsController::class, ['only' => 'index']);
+Route::resource('categories.buyers', CategoryBuyersController::class, ['only' => 'index']);

@@ -9,6 +9,10 @@ use App\Http\Controllers\Category\CategoryBuyersController;
 use App\Http\Controllers\Category\CategoryProductController;
 use App\Http\Controllers\Category\CategorySellerController;
 use App\Http\Controllers\Category\CategoryTransactionsController;
+use App\Http\Controllers\Seller\SellerBuyersController;
+use App\Http\Controllers\Seller\SellerCategoriesController;
+use App\Http\Controllers\Seller\SellerProductsController;
+use App\Http\Controllers\Seller\SellerTransactionsController;
 use App\Http\Controllers\Transaction\TransactionCategoryController;
 use App\Http\Controllers\Transaction\TransactionSellerController;
 use App\Http\Controllers\User\UsersController;
@@ -49,3 +53,9 @@ Route::resource('categories.products', CategoryProductController::class, ['only'
 Route::resource('categories.sellers', CategorySellerController::class, ['only' => 'index']);
 Route::resource('categories.transactions', CategoryTransactionsController::class, ['only' => 'index']);
 Route::resource('categories.buyers', CategoryBuyersController::class, ['only' => 'index']);
+
+Route::resource('sellers.transactions', SellerTransactionsController::class, ['only' => 'index']);
+Route::resource('sellers.categories', SellerCategoriesController::class, ['only' => 'index']);
+Route::resource('sellers.buyers', SellerBuyersController::class, ['only' => 'index']);
+
+Route::resource('sellers.products', SellerProductsController::class, ['except'=>['create', 'edit']]);

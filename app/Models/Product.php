@@ -26,6 +26,16 @@ class Product extends Model
         'pivot'
     ];
 
+    public static function boot()
+    {
+        parent::boot();
+        self::updated(function(Product $product){
+            if($product->quantity === 0 && $product->isAvailable()){
+                $product->status = self::UNAVAILABLE_PRODUCT;
+                $product->save();
+            }
+        });
+    }
     public function isAvailable(): bool
     {
         return $this->status === self::AVAILABLE_PRODUCT;

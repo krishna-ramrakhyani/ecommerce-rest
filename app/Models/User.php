@@ -22,7 +22,9 @@ class User extends Model
     {
         parent::boot();
         self::created(function(User $user){
-            Mail::to($user->email)->send(new UserCreated($user));
+            retry(5, function () use($user) {
+                Mail::to($user->email)->send(new UserCreated($user));
+            });
         });
     }
     /**

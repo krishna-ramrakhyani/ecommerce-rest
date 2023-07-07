@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Mail\UserCreated;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class User extends Model
@@ -16,6 +18,13 @@ class User extends Model
     const ADMIN_USER = true;
     const REGULAR_USER = false;
 
+    public static function boot()
+    {
+        parent::boot();
+        self::created(function(User $user){
+            Mail::to($user->email)->send(new UserCreated($user));
+        });
+    }
     /**
      * The attributes that are mass assignable.
      *

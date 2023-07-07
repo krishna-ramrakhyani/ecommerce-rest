@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Mail\UserCreated;
+use App\Transformers\Transformer\UserTransformer;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -17,6 +18,8 @@ class User extends Model
 
     const ADMIN_USER = true;
     const REGULAR_USER = false;
+
+    public $transformer = UserTransformer::class;
 
     public static function boot()
     {

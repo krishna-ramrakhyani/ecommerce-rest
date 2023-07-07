@@ -29,6 +29,9 @@ class SellerProductsController extends ApiController
             // 'image' => 'required|image'
         ];
         $this->validate($request, $rules);
+        if(!$seller->isVerified()) {
+            return $this->errorResponse("You must be verified to sell on our portal", 409);
+        }
         $data = $request->all();
         $data['status'] = Product::UNAVAILABLE_PRODUCT;
         $data['image'] = '1.jpg';
@@ -61,7 +64,7 @@ class SellerProductsController extends ApiController
         }
 
         if($product->isClean()) {
-            $this->errorResponse("You should update one field at least!", 422);
+            return $this->errorResponse("You should update one field at least!", 422);
         }
 
         $product->save();

@@ -23,4 +23,8 @@ trait ApiResponser
     {
         return $this->successResponse(['data'=>$model], $code);
     }
+    public function showMessage(string $message, int $code = 200)
+    {
+        return response()->json(['data'=>$message], $code);
+    }
 }

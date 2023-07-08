@@ -18,8 +18,8 @@ class User extends Model implements TransformerPathProvider
     const VERIFIED_USER = 'verified';
     const UNVERIFIED_USER = 'unverified';
 
-    const ADMIN_USER = true;
-    const REGULAR_USER = false;
+    const ADMIN_USER = 0;
+    const REGULAR_USER = 1;
 
     private $transformer = UserTransformer::class;
 

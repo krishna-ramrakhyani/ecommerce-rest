@@ -43,7 +43,6 @@ class UserTransformer extends TransformerAbstract
             'deletedDate' => isset($user->deleted_at) ? (string)$user->deleted_at : null,
         ];
     }
-
     public static function attributeMapper(string $key)
     {
         $attribute = [
@@ -57,7 +56,28 @@ class UserTransformer extends TransformerAbstract
             'deletionDate' => 'deleted_at',
         ];
 
-        return $attribute[$key] ?? null;
+        return $attribute[$key];
+    }
+    public static function reverseTransform(string $key)
+    {
+        $transformation = [
+            'id' => ['false'],
+            'name' => ['false'],
+            'email' => ['false'],
+            'verified' => ['true'=>User::VERIFIED_USER, 'false'=>User::UNVERIFIED_USER],
+            'admin' => ['true'=>0, 'false'=>1],
+            'created_at' => ['false'],
+            'updated_at' => ['false'],
+            'deleted_at' => ['false'],
+        ];
+        $array = $transformation[$key];
+        return $array;
     }
 
+    public static function isReverseTransformationAllowed($array, $value): bool{
+        if(array_key_exists($value, $array)){
+            return true;
+        }
+        return false;
+    }
 }

@@ -22,6 +22,7 @@ trait ApiResponser
         }
         $transformer = $collection->first()->getTransformerPath();
         $collection = $this->sort($collection, $transformer);
+        $collection = $this->filter($collection, $transformer);
         $data = $this->transformData($collection, $transformer);
         return $this->successResponse($data, $code);
     }
@@ -51,17 +52,36 @@ trait ApiResponser
             if(request()->has('order_by')){
                 $orderByAttribute = request()->order_by;
             }
-            $transformedAttribute = request()->sort_by;
-            $sortByAttribute = $transformer::attributeMapper($transformedAttribute);
+            $sortByAttribute = request()->sort_by;
+            $transformedAttribute = $transformer::attributeMapper($sortByAttribute);
             if($orderByAttribute === 'desc'){
-                $collection = $collection->sortByDesc($sortByAttribute);
+                $collection = $collection->sortByDesc($transformedAttribute);
             }else{
-                $collection = $collection->sortBy($sortByAttribute);
+                $collection = $collection->sortBy($transformedAttribute);
             }
 
         }
 
         return $collection;
+    }
+    private function filter(Collection $collection, string $transformer)
+    {
+        foreach (request()->query() as $filteredBy => $value) {
+            if ($this->isFilterableAttribute($filteredBy)) {
+                $transformedAttribute = $transformer::attributeMapper($filteredBy);
+                $array = $transformer::reverseTransform($transformedAttribute);
+                if($transformer::isReverseTransformationAllowed($array, $value)){
+                    $collection = $collection->where($transformedAttribute, $array[$value]);
+                }else{
+                    $collection = $collection->where($transformedAttribute, $value);
+                }
+            }
+        }
+        return $collection;
+    }
+    private function isFilterableAttribute(string $attribute): bool
+    {
+        return ! in_array($attribute, ['sort_by', 'order_by']);
     }
 
 }

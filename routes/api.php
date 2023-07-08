@@ -66,7 +66,7 @@ Route::resource('sellers.products', SellerProductsController::class, ['except'=>
 
 Route::resource('products.transactions', ProductTransactionsController::class, ['only'=>'index']);
 Route::resource('products.buyers', ProductBuyersController::class, ['only'=>'index']);
-Route::resource('products.categories', ProductCategoriesController::class, ['only'=>['index', 'update', 'destroy']]);
+Route::resource('products.categories', ProductCategoriesControllr::class, ['only'=>['index', 'update', 'destroy']]);
 Route::resource('products.buyers.transactions', ProductBuyerTransactionController::class, ['only'=>'store']);
 
 Route::get('users/verify/{token}', [UsersController::class, 'verify'])->name('verify');

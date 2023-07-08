@@ -20,7 +20,8 @@ trait ApiResponser
         if($collection->isEmpty()){
             return $this->successResponse(['data' => $collection], $code);
         }
-        $transformer = $collection->first()->transformer;
+        $transformer = $collection->first()->getTransformerPath();
+        $collection = $this->sort($collection, $transformer);
         $data = $this->transformData($collection, $transformer);
         return $this->successResponse($data, $code);
     }
@@ -37,9 +38,30 @@ trait ApiResponser
     {
         return response()->json(['data'=>$message], $code);
     }
-    private function transformData($data, $transformer): array
+    private function transformData($data, string $transformer): array
     {
         $transformedCollection = fractal($data, new $transformer);
         return $transformedCollection->toArray();
     }
+    private function sort(Collection $collection, string $transformer)
+    {
+        $transformedAttribute = 'identifier';
+        $orderByAttribute = 'asc';
+        if (request()->has('sort_by')) {
+            if(request()->has('order_by')){
+                $orderByAttribute = request()->order_by;
+            }
+            $transformedAttribute = request()->sort_by;
+            $sortByAttribute = $transformer::attributeMapper($transformedAttribute);
+            if($orderByAttribute === 'desc'){
+                $collection = $collection->sortByDesc($sortByAttribute);
+            }else{
+                $collection = $collection->sortBy($sortByAttribute);
+            }
+
+        }
+
+        return $collection;
+    }
+
 }

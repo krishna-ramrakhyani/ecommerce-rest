@@ -69,10 +69,12 @@ trait ApiResponser
         foreach (request()->query() as $filteredBy => $value) {
             if ($this->isFilterableAttribute($filteredBy)) {
                 $transformedAttribute = $transformer::attributeMapper($filteredBy);
-                $array = $transformer::reverseTransform($transformedAttribute);
-                if($transformer::isReverseTransformationAllowed($array, $value)){
-                    $collection = $collection->where($transformedAttribute, $array[$value]);
-                }else{
+                $isTransformationAllowed = $transformer::isReverseTransformationAllowed($filteredBy);
+                if($isTransformationAllowed){
+                    $originalValue = $transformer::reverseTransform($filteredBy, $value, $isTransformationAllowed);
+                    $collection = $collection->where($transformedAttribute, $originalValue);
+                }
+                else{
                     $collection = $collection->where($transformedAttribute, $value);
                 }
             }

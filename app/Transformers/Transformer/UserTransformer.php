@@ -58,26 +58,49 @@ class UserTransformer extends TransformerAbstract
 
         return $attribute[$key];
     }
-    public static function reverseTransform(string $key)
+    public static function isReverseTransformationAllowed(string $key)
     {
         $transformation = [
-            'id' => ['false'],
-            'name' => ['false'],
-            'email' => ['false'],
-            'verified' => ['true'=>User::VERIFIED_USER, 'false'=>User::UNVERIFIED_USER],
-            'admin' => ['true'=>0, 'false'=>1],
-            'created_at' => ['false'],
-            'updated_at' => ['false'],
-            'deleted_at' => ['false'],
+            'identifier' => ['requiresTransformation'=>false],
+            'name' => ['requiresTransformation'=>false],
+            'email' => ['requiresTransformation'=>false],
+            'isVerified' => ['requiresTransformation'=>true],
+            'isAdmin' => ['requiresTransformation'=>true],
+            'creationDate' => ['requiresTransformation'=>false],
+            'lastChange' => ['requiresTransformation'=>false],
+            'deletionDate' => ['requiresTransformation'=>false],
         ];
-        $array = $transformation[$key];
-        return $array;
+
+        return $transformation[$key]['requiresTransformation'];
     }
 
-    public static function isReverseTransformationAllowed($array, $value): bool{
-        if(array_key_exists($value, $array)){
-            return true;
+    public static function reverseTransform($method, $arguments, $status){
+        if($status){
+            if(method_exists(UserTransformer::class, $method)){
+                return call_user_func_array(array(UserTransformer::class, $method), [$arguments]);
+            }
         }
-        return false;
+    }
+
+    private static function isVerified($value)
+    {
+        if($value == 'true'){
+            dd('here');
+            return User::VERIFIED_USER;
+        }
+        else if($value == 'false'){
+            return User::UNVERIFIED_USER;
+        }
+    }
+
+    private static function isAdmin($value)
+    {
+
+        if($value == 'true'){
+            return User::ADMIN_USER;
+        }
+        else if($value == 'false'){
+            return User::REGULAR_USER;
+        }
     }
 }

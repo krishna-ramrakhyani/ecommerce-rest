@@ -29,7 +29,7 @@ trait ApiResponser
         if(empty($model->toArray())){
             return $this->successResponse(['data' => $model], $code);
         }
-        $transformer = $model->transformer;
+        $transformer = $model->getTransformerPath();
         $data = $this->transformData($model, $transformer);
         return $this->successResponse($data, $code);
     }

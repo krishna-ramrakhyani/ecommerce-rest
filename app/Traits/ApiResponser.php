@@ -2,6 +2,7 @@
 
 namespace App\Traits;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
@@ -73,6 +74,13 @@ trait ApiResponser
                 if($isTransformationAllowed){
                     $originalValue = $transformer::reverseTransform($filteredBy, $value, $isTransformationAllowed);
                     $collection = $collection->where($transformedAttribute, $originalValue);
+                }
+                else if($filteredBy == 'name'){
+                    $collection = $collection->filter(function(User $user) use($value){
+                        if(str_contains($user->name, $value)){
+                            return $user;
+                        }
+                    });
                 }
                 else{
                     $collection = $collection->where($transformedAttribute, $value);

@@ -4,5 +4,5 @@ namespace App\Interfaces;
 
 interface TransformerPathProvider
 {
-    public function getTransformerPath();
+    public function getTransformerPath(): string;
 }

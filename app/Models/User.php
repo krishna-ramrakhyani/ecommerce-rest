@@ -23,7 +23,7 @@ class User extends Model implements TransformerPathProvider
 
     private $transformer = UserTransformer::class;
 
-    public static function boot()
+    protected static function boot()
     {
         parent::boot();
         self::created(function(User $user){

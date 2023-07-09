@@ -4,8 +4,10 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\ApiController;
 use App\Http\Controllers\Controller;
+use App\Mail\UserCreated;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class UsersController extends ApiController
 {
@@ -70,7 +72,7 @@ class UsersController extends ApiController
 
         if($request->has('email')){
             $user->email = $request->email;
-            $user->verified = User::VERIFIED_USER;
+            $user->verified = User::UNVERIFIED_USER;
             $user->verification_token = User::generateVerificationToken();
         }
 
@@ -113,4 +115,17 @@ class UsersController extends ApiController
         $user->save();
         return $this->showMessage("The account has been verified");
     }
+
+    public function resend(User $user)
+    {
+        if ($user->isVerified()) {
+            return $this->errorResponse('User is already verified!', 409);
+        }
+
+        retry(5, function() use($user) {
+            Mail::to($user)->send(new UserCreated($user));
+        }, 100);
+        return $this->showMessage('A verification email has been sent to your regestered email!');
+    }
+
 }

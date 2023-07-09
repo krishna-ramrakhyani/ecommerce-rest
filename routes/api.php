@@ -70,3 +70,4 @@ Route::resource('products.categories', ProductCategoriesControllr::class, ['only
 Route::resource('products.buyers.transactions', ProductBuyerTransactionController::class, ['only'=>'store']);
 
 Route::get('users/verify/{token}', [UsersController::class, 'verify'])->name('verify');
+Route::get('users/{user}/resend-verification', [UsersController::class, 'resend']);

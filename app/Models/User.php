@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Interfaces\TransformerPathProvider;
 use App\Mail\UserCreated;
+use App\Mail\UserMailChange;
 use App\Transformers\Transformer\UserTransformer;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -31,6 +32,15 @@ class User extends Model implements TransformerPathProvider
                 Mail::to($user->email)->send(new UserCreated($user));
             });
         });
+
+        self::updated(function (User $user) {
+            if ($user->isDirty('email')) {
+                retry(5, function () use ($user) {
+                    Mail::to($user)->send(new UserMailChange($user));
+                }, 500);
+            }
+        });
+
     }
     /**
      * The attributes that are mass assignable.

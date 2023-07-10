@@ -37,9 +37,34 @@ class CategoryTransformer extends TransformerAbstract
             'title' => $category->name,
             'details' => $category->description,
             'creationDate' => $category->created_at,
-            'lastChangeDate' => $category->updated_at,
+            'lastChange' => $category->updated_at,
             'deletionDate' => $category->deleted_at ?? null,
         ];
+    }
+    public static function attributeMapper(string $key)
+    {
+        $attribute = [
+            'identifier' => 'id',
+            'title' => 'name',
+            'details' => 'description',
+            'creationDate' => 'created_at',
+            'lastChange' => 'updated_at',
+            'deletionDate' => 'deleted_at',
+        ];
 
+        return $attribute[$key];
+    }
+    public static function isReverseTransformationAllowed(string $key)
+    {
+        $transformation = [
+            'identifier' => ['requiresTransformation'=>false],
+            'title' => ['requiresTransformation'=>false],
+            'details' => ['requiresTransformation'=>false],
+            'creationDate' => ['requiresTransformation'=>false],
+            'lastChange' => ['requiresTransformation'=>false],
+            'deletionDate' => ['requiresTransformation'=>false],
+        ];
+
+        return $transformation[$key]['requiresTransformation'];
     }
 }

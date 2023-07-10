@@ -41,9 +41,42 @@ class ProductTransformer extends TransformerAbstract
             'picture' => url("img/{$product->image}"),
             'seller' => $product->seller_id,
             'creationDate' => $product->created_at,
-            'lastChangeDate' => $product->updated_at,
+            'lastChange' => $product->updated_at,
             'deletionDate' => $product->deleted_at ?? null,
         ];
+    }
+    public static function attributeMapper(string $key)
+    {
+        $attribute = [
+            'identifier' => 'id',
+            'title' => 'name',
+            'details' => 'description',
+            'stock' => 'quantity',
+            'status' => 'status',
+            'picture' => 'image',
+            'seller' => 'seller_id',
+            'creationDate' => 'created_at',
+            'lastChange' => 'updated_at',
+            'deletionDate' => 'deleted_at',
+        ];
 
+        return $attribute[$key];
+    }
+    public static function isReverseTransformationAllowed(string $key)
+    {
+        $transformation = [
+            'identifier' => ['requiresTransformation'=>false],
+            'title' => ['requiresTransformation'=>false],
+            'details' => ['requiresTransformation'=>false],
+            'stock' => ['requiresTransformation'=>false],
+            'status' => ['requiresTransformation'=>false],
+            'picture' => ['requiresTransformation'=>false],
+            'seller' => ['requiresTransformation'=>false],
+            'creationDate' => ['requiresTransformation'=>false],
+            'lastChange' => ['requiresTransformation'=>false],
+            'deletionDate' => ['requiresTransformation'=>false],
+        ];
+
+        return $transformation[$key]['requiresTransformation'];
     }
 }

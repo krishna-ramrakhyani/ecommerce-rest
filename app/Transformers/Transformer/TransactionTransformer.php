@@ -41,6 +41,33 @@ class TransactionTransformer extends TransformerAbstract
             'lastChangeDate' => $transaction->updated_at,
             'deletionDate' => $transaction->deleted_at ?? null,
         ];
+    }
+    public static function attributeMapper(string $key)
+    {
+        $attribute = [
+            'identifier' => 'id',
+            'quantity' => 'quantity',
+            'buyer' => 'buyer_id',
+            'product' => 'product_id',
+            'creationDate' => 'created_at',
+            'lastChange' => 'updated_at',
+            'deletionDate' => 'deleted_at',
+        ];
 
+        return $attribute[$key];
+    }
+    public static function isReverseTransformationAllowed(string $key)
+    {
+        $transformation = [
+            'identifier' => ['requiresTransformation'=>false],
+            'quantity' => ['requiresTransformation'=>false],
+            'buyer' => ['requiresTransformation'=>false],
+            'product' => ['requiresTransformation'=>false],
+            'creationDate' => ['requiresTransformation'=>false],
+            'lastChange' => ['requiresTransformation'=>false],
+            'deletionDate' => ['requiresTransformation'=>false],
+        ];
+
+        return $transformation[$key]['requiresTransformation'];
     }
 }

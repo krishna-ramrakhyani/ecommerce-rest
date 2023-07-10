@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Interfaces\TransformerPathProvider;
+use App\Traits\TransformerPathProvider;
 use App\Mail\UserCreated;
 use App\Mail\UserMailChange;
 use App\Transformers\Transformer\UserTransformer;
@@ -13,9 +13,10 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use League\Fractal\TransformerAbstract;
 
-class User extends Model implements TransformerPathProvider
+class User extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, TransformerPathProvider;
+
     const VERIFIED_USER = 'verified';
     const UNVERIFIED_USER = 'unverified';
 
@@ -99,10 +100,5 @@ class User extends Model implements TransformerPathProvider
     public static function generateVerificationToken(): string
     {
         return Str::random(40);
-    }
-
-    public function getTransformerPath(): string
-    {
-        return $this->transformer;
     }
 }

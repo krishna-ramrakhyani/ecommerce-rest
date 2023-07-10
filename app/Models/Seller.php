@@ -2,19 +2,21 @@
 
 namespace App\Models;
 
-use App\Interfaces\TransformerPathProvider;
+
 use App\Models\Scopes\SellerScope;
+use App\Traits\TransformerPathProvider;
 use App\Transformers\Transformer\SellerTransformer;
+use App\Transformers\Transformer\UserTransformer;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Seller extends User implements TransformerPathProvider
+class Seller extends User
 {
-    use HasFactory;
+    use HasFactory, TransformerPathProvider;
 
     protected $table = 'users';
 
-    private $transformer = SellerTransformer::class;
+    private $transformer = UserTransformer::class;
 
     protected static function boot()
     {
@@ -25,10 +27,5 @@ class Seller extends User implements TransformerPathProvider
     public function products()
     {
         return $this->hasMany(Product::class);
-    }
-
-    public function getTransformerPath(): string
-    {
-        return $this->transformer;
     }
 }
